@@ -9,7 +9,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/sdmhdn/failslice"
 version: 0.1.0
-date-released: "2026-11-18"
+date-released: "2026-11-23"
 keywords:
   - delta debugging
   - test case reduction

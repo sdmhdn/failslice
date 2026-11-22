@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 0.1.0 (not yet published)
+## 0.1.0 (2026-11-23)
 
 First release, as two PyPI distributions: `failslice` (library, CLI, MCP server) and
 `failslice-mcp` (provides the `failslice-mcp` command so `uvx failslice-mcp` works).

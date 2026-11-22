@@ -35,7 +35,7 @@ Record the evidence (links, hashes) in the release notes or the PR.
 - [ ] Benchmarks regenerated on that code (`uv run python benchmarks/run.py`), and
       `uv run python benchmarks/run.py --check` passes.
 - [ ] Example sections current (`uv run python examples/run.py all --check-readme`).
-- [ ] The demo GIF was rendered by the "demo GIF" workflow from this code, reviewed, and
+- [ ] The demo GIF (re-render it if the CLI output changed) was rendered by the "demo GIF" workflow from this code, reviewed, and
       committed as `docs/assets/demo.gif`.
 - [ ] An independent review of claims versus code found nothing open (every finding fixed
       or rejected with a written reason).

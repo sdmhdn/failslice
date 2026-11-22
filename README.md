@@ -15,6 +15,10 @@ pytest regression test.**
 
 <!-- mcp-name: io.github.sdmhdn/failslice -->
 
+![FailSlice demo: failslice demo, reduce, explain and the generated test passing](https://raw.githubusercontent.com/sdmhdn/failslice/main/docs/assets/demo.gif)
+
+*Recorded in real time, not sped up ([tape](https://github.com/sdmhdn/failslice/blob/main/docs/demo.tape)).*
+
 <a id="english"></a>
 
 ## Why FailSlice
