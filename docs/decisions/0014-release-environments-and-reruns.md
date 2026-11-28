@@ -42,7 +42,10 @@ files later uploaded to PyPI are the bytes rehearsed on TestPyPI (for example if
 ## Consequences
 
 A release that fails halfway is finished by fixing the cause and dispatching again on the
-same tag. Each upload job asks for its own approval. PyPI cannot be published before
+same tag. Each upload job asks for its own approval. The yanked status comes from the index's JSON
+listing, which may be cached for a while after a yank (yanked files stay downloadable),
+so a re-dispatch right after a yank can still treat the files as published; yanking is a
+deliberate maintainer action and every upload is approved by the maintainer. PyPI cannot be published before
 TestPyPI holds the same bytes. A tag may be moved only before anything built from it is
 on PyPI; after the move, the earlier TestPyPI run and its attestations still name
 `2f512f4`, which this ADR records. Changes to the docs, tests or scripts that ship in the
