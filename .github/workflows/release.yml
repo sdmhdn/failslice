@@ -2,8 +2,10 @@ name: release
 
 # Publishes failslice and failslice-mcp with PyPI Trusted Publishing (no API tokens).
 # Manual only, dispatched ON the tag v<version> (`gh workflow run release.yml --ref
-# v<version> ...`), whose commit passed CI. The environments `testpypi` and `pypi` allow
-# only tags v* and require the owner's approval. See docs/releasing.md.
+# v<version> ...`), whose commit passed CI. The environments `testpypi` and `pypi` (core)
+# and `testpypi-mcp` and `pypi-mcp` (shim) allow only tags v* and require the owner's
+# approval. A re-dispatch skips files the index already has with identical bytes, so a
+# release that failed halfway can be finished. See docs/releasing.md.
 on:
   workflow_dispatch:
     inputs:
@@ -107,13 +109,27 @@ jobs:
     environment:
       name: ${{ inputs.target }}
     permissions:
-      id-token: write # Trusted Publishing; this job only
+      contents: read
+      id-token: write # Trusted Publishing; the two upload jobs only
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
           path: dist
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      - name: Skip files the index already has with the same sha256; fail on any mismatch
+        id: check
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+        run: >
+          python3 -I .github/scripts/index_check.py --index "$TARGET" --project failslice
+          --version "$VERSION" --dir dist/core
+      - if: steps.check.outputs.upload == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/core
           repository-url: ${{ inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
@@ -122,16 +138,33 @@ jobs:
     name: publish failslice-mcp to ${{ inputs.target }}
     needs: publish-core # the shim pins failslice==<version>, so the core goes first
     runs-on: ubuntu-latest
+    # Its own environment, so its OIDC token names a different trusted publisher: with one
+    # shared environment the token matched the already-active `failslice` publisher and
+    # TestPyPI refused to create `failslice-mcp` (run 45069357872).
     environment:
-      name: ${{ inputs.target }}
+      name: ${{ inputs.target }}-mcp
     permissions:
+      contents: read
       id-token: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
           path: dist
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      - name: Skip files the index already has with the same sha256; fail on any mismatch
+        id: check
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+        run: >
+          python3 -I .github/scripts/index_check.py --index "$TARGET" --project failslice-mcp
+          --version "$VERSION" --dir dist/mcp
+      - if: steps.check.outputs.upload == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/mcp
           repository-url: ${{ inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
