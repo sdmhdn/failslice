@@ -9,13 +9,16 @@ MCP Registry) is done only with the maintainer's explicit go-ahead for that step
 
 ## One-time setup
 
-1. GitHub, Settings → Environments: create `testpypi` and `pypi`, each with the
-   maintainer as required reviewer and "Allow administrators to bypass" off; under
-   "Deployment branches and tags" allow only tags matching `v*`. The release workflow must
-   therefore be dispatched on the tag (below), which it also checks.
-2. TestPyPI and PyPI, "Publishing" → add a **pending publisher** for each project
-   (`failslice` and `failslice-mcp`, so four in total): owner `sdmhdn`, repository
-   `failslice`, workflow `release.yml`, environment `testpypi` (TestPyPI) or `pypi` (PyPI).
+1. GitHub, Settings → Environments: create `testpypi`, `pypi`, `testpypi-mcp` and
+   `pypi-mcp`, each with the maintainer as required reviewer and "Allow administrators to
+   bypass" off; under "Deployment branches and tags" allow only tags matching `v*`. The
+   release workflow must therefore be dispatched on the tag (below), which it also checks.
+2. TestPyPI and PyPI, "Publishing" → add a **pending publisher** for each project (four
+   in total): owner `sdmhdn`, repository `failslice`, workflow `release.yml`, and the
+   environment `testpypi` / `pypi` for `failslice`, `testpypi-mcp` / `pypi-mcp` for
+   `failslice-mcp`. The two projects need different environments: with a shared one, the
+   shim's token matches the core's already-active publisher and the index refuses to
+   create `failslice-mcp` (ADR 0014).
 
 ## Checklist for a release
 
@@ -52,7 +55,10 @@ Record the evidence (links, hashes) in the release notes or the PR.
 - [ ] Dispatch on the tag:
       `gh workflow run release.yml --ref vX.Y.Z -f version=X.Y.Z -f target=testpypi`
       (in the web UI: Run workflow, "Use workflow from" → the tag). Approve the
-      environment when asked. Keep the `SHA256SUMS` from the build job's log.
+      environment when asked (once per upload job). Keep the `SHA256SUMS` from the build
+      job's log. If a run fails halfway, fix the cause and dispatch again on the same tag:
+      each upload job downloads the files the index already has, leaves out those with the
+      same SHA-256 and fails if any differ (ADR 0014).
 - [ ] Install from TestPyPI in a fresh directory, with FailSlice's two packages pinned to
       TestPyPI and every other package from PyPI (a throwaway uv project; uv's per-package
       `explicit` index guarantees the split):
@@ -87,7 +93,8 @@ Record the evidence (links, hashes) in the release notes or the PR.
 ### PyPI (with approval)
 
 - [ ] `gh workflow run release.yml --ref vX.Y.Z -f version=X.Y.Z -f target=pypi`;
-      approve the environment.
+      approve the environment. The upload jobs refuse unless every built file is on
+      TestPyPI with the same SHA-256 (ADR 0014).
 - [ ] In a fresh environment: `uvx failslice@X.Y.Z demo shop` and the README quickstart;
       `uvx failslice-mcp@X.Y.Z --version`.
 - [ ] Create the GitHub release for the tag from the CHANGELOG section, attaching

@@ -70,6 +70,6 @@ Publishing needs the owner's approval for each step.
 ## Consequences
 `pip install failslice` users start the server with `python -m failslice.mcp_server` or
 install `failslice-mcp`. Publication is two uploads that are not atomic: if the shim
-upload fails after the core succeeded, re-run only the failed job of that workflow run (it
-reuses the same built artifacts); a new dispatch would rebuild and try to upload the core
-again, which the index refuses.
+upload fails after the core succeeded, dispatch again on the same tag: the upload jobs skip
+files the index already has with identical bytes (ADR 0014, which also gives the shim its
+own environment and requires PyPI to receive the bytes rehearsed on TestPyPI).
