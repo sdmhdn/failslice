@@ -6,9 +6,9 @@ pytest regression test.**
 
 [![CI](https://github.com/sdmhdn/failslice/actions/workflows/ci.yml/badge.svg)](https://github.com/sdmhdn/failslice/actions/workflows/ci.yml)
 
-[English](#english) · [فارسی](#فارسی) · [Documentation](https://github.com/sdmhdn/failslice/blob/main/docs/index.md)
+[Documentation](https://github.com/sdmhdn/failslice/blob/main/docs/index.md) · [Persian guide (راهنمای فارسی)](https://github.com/sdmhdn/failslice/blob/main/docs/guide-fa.md)
 
-> **Status: alpha (0.1.0).** The engine, the `failslice` command line, the run report and
+> **Status: alpha (0.1.1).** The engine, the `failslice` command line, the run report and
 > manifest, the generated pytest test and the `failslice-mcp` server for AI agents work
 > and are tested on Linux, macOS and Windows. The Python API and file formats may still
 > change before 1.0.
@@ -18,8 +18,6 @@ pytest regression test.**
 ![FailSlice demo: failslice demo, reduce, explain and the generated test passing](https://raw.githubusercontent.com/sdmhdn/failslice/main/docs/assets/demo.gif)
 
 *Recorded in real time, not sped up ([tape](https://github.com/sdmhdn/failslice/blob/main/docs/demo.tape)).*
-
-<a id="english"></a>
 
 ## Why FailSlice
 
@@ -249,49 +247,3 @@ FailSlice, see [CITATION.cff](https://github.com/sdmhdn/failslice/blob/main/CITA
 Created and maintained by Saeed Mahdian ([@sdmhdn](https://github.com/sdmhdn),
 <saeed.mahdian@gmail.com>).
 
----
-
-<a id="فارسی"></a>
-
-<div dir="rtl" lang="fa">
-
-## فارسی
-
-**فیل‌اسلایس (FailSlice) یک مجموعه‌دادهٔ چندجدولی را تا چند ردیفی کوچک می‌کند که هنوز باگ داده را نشان می‌دهند، کلیدهای خارجی را سالم نگه می‌دارد، نتیجه را با اجرای مستقل تأیید می‌کند و یک تست رگرسیون pytest آماده تحویل می‌دهد.**
-
-> وضعیت: آلفا (نسخهٔ 0.1.0). موتور اصلی، ابزار خط فرمان، گزارش و مانیفست اجرا، تست pytest تولیدی و سرور MCP (`failslice-mcp`) کار می‌کنند و روی لینوکس، مک و ویندوز تست شده‌اند. رابط پایتون و قالب فایل‌ها ممکن است تا نسخهٔ 1.0 تغییر کنند.
-
-### چرا فیل‌اسلایس؟
-
-فرض کنید یک پایپ‌لاین روی ۲۶٬۰۰۱ ردیف در سه جدول عدد غلط می‌دهد. لاگ‌ها می‌گویند کدام مرحله خراب شد و ابزارهای کیفیت داده ردیف‌هایی را نشان می‌دهند که یک قاعدهٔ ردیفی را نقض می‌کنند. اما سخت‌ترین باگ‌های داده از «ترکیب» چند ردیف در چند جدول ساخته می‌شوند (مثل یک کلید تکراری به‌اضافهٔ یک join که جمع را دوبرابر می‌کند)؛ در این حالت هیچ ردیفی به‌تنهایی غلط نیست. حذف دستی ردیف‌ها هم کلیدهای خارجی را می‌شکند و باگ عوض می‌شود.
-
-فیل‌اسلایس به این پرسش جواب می‌دهد: «کوچک‌ترین تکه از این جدول‌ها که هنوز همین خطا را می‌سازد چیست؟» ایده‌ها تازه نیستند (delta debugging برای کوچک‌کردن ورودی خراب و زیرمجموعه‌سازی پایگاه داده برای حفظ کلیدهای خارجی)؛ کار ویژهٔ فیل‌اسلایس ترکیب این دو با ادعاهای قابل‌بررسی است:
-
-- جست‌وجو با **گزارهٔ خطای شما** هدایت می‌شود؛ یک کوئری SQL که می‌گوید «باگ هست».
-- حذف ردیف‌ها **هیچ ارجاع شکسته‌ای نمی‌سازد**؛ ردیف‌های یتیمی که از قبل در ورودی بوده‌اند «تعمیر» نمی‌شوند و آن‌هایی که باقی بمانند ثبت می‌شوند.
-- نتیجه در **پردازه‌ای تازه** و فقط از فایل‌های خروجی دوباره اجرا می‌شود و برچسب `1-minimal (verified)` فقط وقتی داده می‌شود که این بررسی واقعاً انجام شده باشد.
-- خروجی یک **تست pytest مستقل** است (فقط با `pytest` و `duckdb`) که تا وقتی باگ هست پاس می‌شود؛ بعد از اصلاح، با گزینهٔ `--expect passes` آن را به نگهبان برنگشتن باگ تبدیل کنید.
-- با **سرور MCP** (`failslice-mcp`)، یک عامل هوش مصنوعی می‌تواند بدون ریختن میلیون‌ها ردیف در context خودش، از «این فایل‌های من» به «این تست شکست‌خورده» برسد.
-
-فیل‌اسلایس ردیف‌ها را جدا می‌کند؛ علت ریشه‌ای را تعیین نمی‌کند.
-
-### شروع سریع
-
-1. ابزار uv را نصب کنید (اگر پایتون 3.11 یا بالاتر نداشته باشید، خودش آن را می‌آورد).
-2. نمونه را بسازید: `uvx failslice demo shop` و بعد `cd shop`
-3. کوچک‌سازی را اجرا کنید: `uvx failslice reduce --out run`
-4. تست تولیدی را اجرا کنید: `uvx --with duckdb pytest -q run/pytest`
-
-خروجی این نمونه `1-minimal (verified): 26,001 -> 4 rows (0.02%); replay verified` است: یک مشتری، سفارش تکراری ۴۲۴۲ (دو بار) و یک قلم سفارش.
-
-برای اتصال عامل‌های هوش مصنوعی، تنظیمات MCP در بخش انگلیسی بالا آمده است. چهار نمونهٔ واقعی‌تر (از جمله دادهٔ TPC-H) و جدول بنچمارک هم همان‌جا هستند.
-
-### راهنمای کامل
-
-همهٔ جزئیات، از نوشتن فایل پیکربندی و گزاره تا خروجی‌ها، تست تولیدی، سرور MCP، کدهای خروج و عیب‌یابی، در **[راهنمای فارسی](https://github.com/sdmhdn/failslice/blob/main/docs/guide-fa.md)** آمده است.
-
-### سازنده
-
-سازنده و نگه‌دارنده: سعید مهدیان (در گیت‌هاب `sdmhdn`). مجوز پروژه MIT است.
-
-</div>

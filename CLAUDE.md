@@ -16,8 +16,8 @@ MCP server `failslice-mcp`. The full brief is
 - Check the current stable version before adding any dependency; prefer few, maintained deps.
 - When unsure, pick the simplest design that keeps guarantees honest and record it as a
   short ADR in `docs/decisions/NNNN-title.md`.
-- Documentation layout: README (English + a short Persian section) is a concise landing
-  page; full English docs live in `docs/*.md` (index, configuration, predicates,
+- Documentation layout: README (English only, with a link to the Persian guide; it is also the PyPI page,
+  which cannot render right-to-left text) is a concise landing page; full English docs live in `docs/*.md` (index, configuration, predicates,
   foreign-keys, cli, artifacts); the complete Persian guide is `docs/guide-fa.md`. Keep one
   detailed source per language; do not duplicate details in the README.
 - At the end of every phase, update only the changed parts of `docs/*.md` and

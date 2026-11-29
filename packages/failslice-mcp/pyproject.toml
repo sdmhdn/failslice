@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "failslice-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for FailSlice: shrink multi-table data to a small, verified reproducer of a data bug."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -29,7 +29,7 @@ classifiers = [
     "Topic :: Software Development :: Debuggers",
     "Topic :: Software Development :: Testing",
 ]
-dependencies = ["failslice==0.1.0"]
+dependencies = ["failslice==0.1.1"]
 
 [project.scripts]
 failslice-mcp = "failslice.mcp_server:main"

@@ -2,10 +2,24 @@
 
 All notable changes to this project are documented here.
 
+## 0.1.1 (2026-11-29)
+
+First release on PyPI. Packaging and documentation only; apart from the version number,
+the library code is unchanged from 0.1.0.
+
+- The PyPI pages are English only: the Persian section is gone from the README (PyPI does
+  not lay out right-to-left text), which now links to the complete Persian guide
+  (`docs/guide-fa.md`). The `failslice-mcp` page describes the server, its setup, tools
+  and safety rules.
+- The release workflow publishes `failslice-mcp` from its own environment, checks the
+  index before uploading and refuses a PyPI upload that differs from the TestPyPI
+  rehearsal (ADR 0014).
+
 ## 0.1.0 (2026-11-23)
 
-First release, as two PyPI distributions: `failslice` (library, CLI, MCP server) and
-`failslice-mcp` (provides the `failslice-mcp` command so `uvx failslice-mcp` works).
+Published on TestPyPI only, as the release rehearsal (ADR 0015). Two distributions:
+`failslice` (library, CLI, MCP server) and `failslice-mcp` (provides the `failslice-mcp`
+command so `uvx failslice-mcp` works).
 
 - Phase 6: `failslice demo [DIR]` writes the quickstart example without a checkout;
   `failslice-mcp` validates its budget flags and reports a bad `--root` as a usage error;

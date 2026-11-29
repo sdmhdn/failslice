@@ -88,7 +88,7 @@ Record the evidence (links, hashes) in the release notes or the PR.
       uv run failslice-mcp --version
       ```
 - [ ] Check the project pages on test.pypi.org: description renders, links work, the
-      Persian section is readable, authors and URLs are right.
+      authors and URLs are right.
 
 ### PyPI (with approval)
 
