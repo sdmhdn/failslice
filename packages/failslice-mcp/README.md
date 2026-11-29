@@ -6,7 +6,8 @@ Claude Code, Claude Desktop, Cursor and other MCP clients.
 FailSlice shrinks a multi-table CSV/Parquet dataset to the handful of rows that still
 trigger a data bug, keeps foreign keys intact, verifies the result in a fresh process and
 exports a ready-to-run pytest regression test. Over MCP, an agent drives that loop with
-paths and SQL: the data stays on disk and never enters the agent's context.
+paths and SQL: it sees counts, schemas, bounded previews (at most 20 rows) and reports on
+the reduced rows, never the full dataset.
 
 ## What this package is
 
@@ -62,9 +63,11 @@ exported test.
 ## Safety
 
 The server reads supported data files only inside `--root` and writes only under
-`<root>/.failslice/`. One expensive operation runs at a time, budgets have ceilings
-(`--max-evals`, `--wall-clock`, `--eval-timeout`), and cancelling a request stops the work
-it started.
+`<root>/.failslice/`. One expensive operation runs at a time and budgets have ceilings
+(`--max-evals`, `--wall-clock`, `--eval-timeout`). Cancelling a predicate check, a
+reduction or a replay stops its child process; artifact steps that are already running
+finish first. Previews show real data values, so point `--root` only at data the agent
+may read.
 
 FailSlice isolates rows; it does not determine the root cause.
 

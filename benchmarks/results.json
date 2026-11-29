@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "measured_at": "2026-11-18",
+  "measured_at": "2026-11-29",
   "repeat": 3,
   "environment": {
-    "failslice": "0.1.0",
-    "revision": "7f3041b",
+    "failslice": "0.1.1",
+    "revision": "57361ba",
     "duckdb": "2.0.0",
     "python": "3.12.15",
     "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
@@ -20,11 +20,11 @@
       "rows_after": 4,
       "kept": 0.00015384023691396485,
       "evaluations": 37,
-      "wall_s": 1.365,
+      "wall_s": 1.088,
       "wall_s_runs": [
-        1.443,
-        1.365,
-        1.319
+        1.088,
+        1.08,
+        1.368
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
@@ -37,11 +37,11 @@
       "rows_after": 6,
       "kept": 7.822073892524705e-05,
       "evaluations": 57,
-      "wall_s": 2.38,
+      "wall_s": 2.245,
       "wall_s_runs": [
-        2.605,
-        2.259,
-        2.38
+        2.385,
+        2.245,
+        2.23
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
@@ -54,11 +54,11 @@
       "rows_after": 6,
       "kept": 7.836959886520821e-06,
       "evaluations": 63,
-      "wall_s": 3.89,
+      "wall_s": 4.004,
       "wall_s_runs": [
-        4.009,
-        3.811,
-        3.89
+        4.036,
+        4.004,
+        3.983
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
@@ -71,11 +71,11 @@
       "rows_after": 3,
       "kept": 0.000491722668415014,
       "evaluations": 21,
-      "wall_s": 1.046,
+      "wall_s": 1.043,
       "wall_s_runs": [
-        0.925,
-        1.066,
-        1.046
+        0.947,
+        1.056,
+        1.043
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
@@ -88,11 +88,11 @@
       "rows_after": 2,
       "kept": 6.665111473989403e-05,
       "evaluations": 31,
-      "wall_s": 0.984,
+      "wall_s": 0.929,
       "wall_s_runs": [
-        0.984,
-        1.049,
-        0.96
+        0.969,
+        0.929,
+        0.914
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
@@ -105,11 +105,11 @@
       "rows_after": 3,
       "kept": 0.00027272727272727274,
       "evaluations": 37,
-      "wall_s": 1.079,
+      "wall_s": 1.067,
       "wall_s_runs": [
-        1.079,
-        1.097,
-        1.038
+        1.018,
+        1.067,
+        1.076
       ],
       "minimality": "1-minimal (verified)",
       "verification": "verified",
