@@ -22,8 +22,8 @@ pytest regression test.**
 ## Why FailSlice
 
 A pipeline produces a wrong number on 26,001 rows spread over three tables. Logs tell you
-*which* step failed; data-quality checks flag rows that break a *row-level* rule. But the
-hardest data bugs come from a *combination* of rows across tables (a duplicated key plus
+*which* step failed; data-quality checks tell you *that* a rule or an aggregate is off. But
+the hardest data bugs come from a *combination* of rows across tables (a duplicated key plus
 a join that double-counts, a NULL inside `NOT IN`, a timestamp tie in "latest record per
 key"), where no single row is wrong. You cannot attach 26k rows to a bug report, and
 deleting rows by hand breaks the foreign keys and changes the bug.

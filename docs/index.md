@@ -12,10 +12,11 @@ What FailSlice adds is the combination, applied to a problem the usual tools lea
 
 - **Logs and monitoring** tell you *which* job or step failed; the data that caused it is
   still millions of rows.
-- **Data-quality checks** flag rows that break a *row-level* rule. The hardest data bugs
-  come from a *combination* of rows across tables (a duplicated key plus a join that
-  double-counts, a NULL inside a `NOT IN` subquery, a timestamp tie in "latest record per
-  key"); no single row is wrong, so there is nothing to flag.
+- **Data-quality checks** detect *that* something is wrong: a row-level rule, an aggregate
+  or a comparison across sources fails. The hardest data bugs come from a *combination* of
+  rows across tables (a duplicated key plus a join that double-counts, a NULL inside a
+  `NOT IN` subquery, a timestamp tie in "latest record per key"); no single row is wrong,
+  and a failing check does not tell you which few rows, together, produce the failure.
 - **Classic reducers** shrink text or code and know nothing about relations between
   tables; deleting rows by hand breaks foreign keys and changes the bug.
 - **Subsetting tools** keep foreign keys intact but choose rows by sampling or rules, not
