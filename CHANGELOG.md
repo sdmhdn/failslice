@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+Nothing yet.
+
 ## 0.1.1 (2026-12-01)
 
 First release on PyPI. Packaging and documentation only; apart from the version number,
